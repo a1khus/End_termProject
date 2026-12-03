@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title, description, extra)">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f8f2">
+    <meta name="description" th:content="${description}">
+    <title th:text="${title == 'Home' ? 'Sunfield | Rooftop solar' : title + ' | Sunfield'}">Sunfield</title>
+    <link rel="stylesheet" th:href="@{/css/site.css}">
+    <th:block th:replace="${extra}"></th:block>
+</head>
+<body>
+<header class="site-header" th:fragment="header(active)">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="container site-header__inner">
+        <a class="brand" th:href="@{/}" aria-label="Sunfield home">
+            <svg class="brand__mark" aria-hidden="true" viewBox="0 0 40 40" fill="none">
+                <path d="M8 25h24M11 30h18M15 35h10M12 21a8 8 0 1 1 16 0M20 3v5M8 8l4 4M32 8l-4 4M4 18l5 1m27-1-5 1" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+            <span>sunfield<span class="brand__dot">.</span></span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a th:href="@{/}" th:attr="aria-current=${active == 'home' ? 'page' : null}">Home</a>
+            <a th:href="@{/services}" th:attr="aria-current=${active == 'services' ? 'page' : null}">Services</a>
+            <a th:href="@{/projects}" th:attr="aria-current=${active == 'projects' ? 'page' : null}">Projects</a>
+            <a class="site-nav__estimate" th:href="@{/roof-estimator}" th:attr="aria-current=${active == 'estimator' ? 'page' : null}">Roof Estimator</a>
+        </nav>
+    </div>
+</header>
+<footer class="site-footer" th:fragment="footer">
+    <div class="container site-footer__inner">
+        <a class="brand" th:href="@{/}" aria-label="Sunfield home">
+            <svg class="brand__mark" aria-hidden="true" viewBox="0 0 40 40" fill="none">
+                <path d="M8 25h24M11 30h18M15 35h10M12 21a8 8 0 1 1 16 0M20 3v5M8 8l4 4M32 8l-4 4M4 18l5 1m27-1-5 1" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+            <span>sunfield<span class="brand__dot">.</span></span>
+        </a>
+        <nav aria-label="Footer navigation">
+            <a th:href="@{/}">Home</a>
+            <a th:href="@{/services}">Services</a>
+            <a th:href="@{/projects}">Projects</a>
+            <a th:href="@{/roof-estimator}">Roof Estimator</a>
+        </nav>
+        <small>© Sunfield</small>
+    </div>
+</footer>
+</body>
+</html>

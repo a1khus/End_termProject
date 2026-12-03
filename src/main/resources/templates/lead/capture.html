@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/site :: head('Request a solar quote', 'Talk to Sunfield about rooftop solar for your property.', ~{::link})}">
+    <link rel="stylesheet" th:href="@{/css/lead.css}">
+</head>
+<body>
+<header th:replace="~{fragments/site :: header('')}"></header>
+
+<main id="main-content" class="container lead-page lead-page--narrow" tabindex="-1">
+    <div class="lead-heading">
+        <h1>Request a solar quote</h1>
+        <p>Share your contact details so our team can discuss solar options for your property.</p>
+    </div>
+
+    <div class="lead-notice lead-notice--success" th:if="${leadSubmitted}" role="status">
+        <strong>Quote request received.</strong> Our sales team will contact you using the details you provided.
+    </div>
+
+    <form class="lead-panel lead-form" method="post" th:action="@{/leads/new}" th:object="${leadRequest}">
+        <div class="lead-notice lead-notice--error lead-form__wide" th:if="${#fields.hasAnyErrors()}" role="alert">
+            <p th:unless="${#fields.hasGlobalErrors()}">Check the highlighted fields and try again.</p>
+            <p th:each="error : ${#fields.globalErrors()}" th:text="${error}">The request could not be submitted.</p>
+        </div>
+
+        <div class="lead-field">
+            <label for="name">Full name</label>
+            <input id="name" type="text" th:field="*{name}" autocomplete="name" maxlength="100" required
+                   th:attr="aria-invalid=${#fields.hasErrors('name') ? 'true' : null},aria-describedby=${#fields.hasErrors('name') ? 'name-error' : null}">
+            <p id="name-error" class="lead-field__error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></p>
+        </div>
+        <div class="lead-field">
+            <label for="email">Email address</label>
+            <input id="email" type="email" th:field="*{email}" autocomplete="email" maxlength="254" required
+                   th:attr="aria-invalid=${#fields.hasErrors('email') ? 'true' : null},aria-describedby=${#fields.hasErrors('email') ? 'email-error' : null}">
+            <p id="email-error" class="lead-field__error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></p>
+        </div>
+        <div class="lead-field">
+            <label for="phone">Phone number</label>
+            <input id="phone" type="tel" th:field="*{phone}" autocomplete="tel" maxlength="30" required
+                   th:attr="aria-invalid=${#fields.hasErrors('phone') ? 'true' : null},aria-describedby=${#fields.hasErrors('phone') ? 'phone-error' : null}">
+            <p id="phone-error" class="lead-field__error" th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}"></p>
+        </div>
+        <div class="lead-field">
+            <label for="location">City or location</label>
+            <input id="location" type="text" th:field="*{location}" autocomplete="address-level2" maxlength="120" required
+                   th:attr="aria-invalid=${#fields.hasErrors('location') ? 'true' : null},aria-describedby=${#fields.hasErrors('location') ? 'location-error' : null}">
+            <p id="location-error" class="lead-field__error" th:if="${#fields.hasErrors('location')}" th:errors="*{location}"></p>
+        </div>
+        <div class="lead-field">
+            <label for="monthlyElectricityBill">Monthly electricity bill (₹) <span>Optional</span></label>
+            <input id="monthlyElectricityBill" type="number" th:field="*{monthlyElectricityBill}" min="0" max="9999999999.99" step="0.01" inputmode="decimal"
+                   th:attr="aria-invalid=${#fields.hasErrors('monthlyElectricityBill') ? 'true' : null},aria-describedby=${#fields.hasErrors('monthlyElectricityBill') ? 'monthlyBill-error' : null}">
+            <p id="monthlyBill-error" class="lead-field__error" th:if="${#fields.hasErrors('monthlyElectricityBill')}" th:errors="*{monthlyElectricityBill}"></p>
+        </div>
+        <div class="lead-field">
+            <label for="rooftopArea">Rooftop area (m²) <span>Optional</span></label>
+            <input id="rooftopArea" type="number" th:field="*{rooftopArea}" min="0" max="9999999999.99" step="0.01" inputmode="decimal"
+                   th:attr="aria-invalid=${#fields.hasErrors('rooftopArea') ? 'true' : null},aria-describedby=${#fields.hasErrors('rooftopArea') ? 'rooftopArea-error' : null}">
+            <p id="rooftopArea-error" class="lead-field__error" th:if="${#fields.hasErrors('rooftopArea')}" th:errors="*{rooftopArea}"></p>
+        </div>
+        <div class="lead-field lead-form__wide">
+            <label for="message">Message or requirements <span>Optional</span></label>
+            <textarea id="message" th:field="*{message}" rows="4" maxlength="2000"
+                      th:attr="aria-invalid=${#fields.hasErrors('message') ? 'true' : null},aria-describedby=${#fields.hasErrors('message') ? 'message-error' : null}"></textarea>
+            <p id="message-error" class="lead-field__error" th:if="${#fields.hasErrors('message')}" th:errors="*{message}"></p>
+        </div>
+
+        <input type="hidden" name="website" value="" autocomplete="off">
+        <div class="lead-form__wide">
+            <button type="submit" class="button button--primary">Request quote</button>
+        </div>
+    </form>
+</main>
+
+<footer th:replace="~{fragments/site :: footer}"></footer>
+</body>
+</html>
