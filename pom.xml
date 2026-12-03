@@ -15,6 +15,7 @@
     <artifactId>solar-website</artifactId>
     <version>0.1.0-SNAPSHOT</version>
     <name>PS07 Solar Website</name>
+    <description>Solar Website and Lead Engine</description>
 
     <properties>
         <java.version>17</java.version>
@@ -49,6 +50,11 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.security</groupId>
+            <artifactId>spring-security-test</artifactId>
             <scope>test</scope>
         </dependency>
         <dependency>
