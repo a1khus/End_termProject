@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/site :: head('Sales pipeline', 'Manage rooftop solar leads.', ~{::link})}">
+    <link rel="stylesheet" th:href="@{/css/lead.css}">
+</head>
+<body>
+<header th:replace="~{fragments/site :: header('')}"></header>
+
+<main id="main-content" class="container lead-page" tabindex="-1">
+    <div class="lead-heading lead-heading--row">
+        <h1>Sales pipeline</h1>
+        <a class="button button--outline" th:href="@{/leads/new}">Open quote form</a>
+    </div>
+
+    <dl class="lead-stats" aria-label="All leads by stage">
+        <div class="lead-stat lead-stat--total">
+            <dt>Total leads</dt>
+            <dd th:text="${stats.total}">0</dd>
+        </div>
+        <div class="lead-stat" th:each="stage : ${stages}">
+            <dt th:text="${stage.label}">New</dt>
+            <dd th:text="${stats.byStage.getOrDefault(stage, 0)}">0</dd>
+        </div>
+    </dl>
+
+    <section class="lead-panel lead-pipeline" aria-labelledby="lead-results-heading">
+        <div class="lead-results-heading">
+            <h2 id="lead-results-heading">Leads</h2>
+            <p th:text="|${#lists.size(leads)} shown|">0 shown</p>
+        </div>
+
+        <form class="lead-filters" method="get" th:action="@{/sales/leads}">
+            <div class="lead-field">
+                <label for="lead-search">Search leads</label>
+                <input id="lead-search" type="search" name="q" th:value="${query}" placeholder="Name, email, or phone">
+            </div>
+            <div class="lead-field">
+                <label for="lead-filter-stage">Stage</label>
+                <select id="lead-filter-stage" name="stage">
+                    <option value="">All stages</option>
+                    <option th:each="stage : ${stages}" th:value="${stage.name()}" th:text="${stage.label}"
+                            th:selected="${stage == selectedStage}">New</option>
+                </select>
+            </div>
+            <div class="lead-filters__actions">
+                <button class="button button--primary" type="submit">Apply filters</button>
+                <a th:if="${selectedStage != null or (query != null and !query.isEmpty())}" th:href="@{/sales/leads}">Clear</a>
+            </div>
+        </form>
+
+        <p class="lead-notice lead-notice--success" th:if="${stageUpdated}" role="status">Lead stage updated.</p>
+        <p class="lead-notice lead-notice--error" th:if="${stageError}" th:text="${stageError}" role="alert"></p>
+
+        <p class="lead-empty" th:if="${#lists.isEmpty(leads)}"
+           th:text="${stats.total == 0 ? 'New quote requests will appear here.' : 'No leads match these filters.'}">No leads yet.</p>
+
+        <div class="lead-table-scroll" th:unless="${#lists.isEmpty(leads)}" role="region" aria-label="Lead records" tabindex="0">
+            <table class="lead-table">
+                <thead>
+                <tr>
+                    <th scope="col">Customer</th>
+                    <th scope="col">Email</th>
+                    <th scope="col">Phone</th>
+                    <th scope="col">Location</th>
+                    <th scope="col">Monthly bill</th>
+                    <th scope="col">Stage</th>
+                    <th scope="col">Created</th>
+                    <th scope="col">Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="lead : ${leads}">
+                    <th scope="row" th:text="${lead.name}">Customer name</th>
+                    <td th:text="${lead.email}">Email</td>
+                    <td th:text="${lead.phone}">Phone</td>
+                    <td th:text="${lead.location ?: '—'}">Location</td>
+                    <td th:text="${lead.monthlyElectricityBill != null ? '₹' + lead.monthlyElectricityBill : '—'}">—</td>
+                    <td><span th:replace="~{lead/fragments :: stagePill(${lead.stage})}"></span></td>
+                    <td>
+                        <time th:datetime="${lead.createdAt}" th:text="${#temporals.format(lead.createdAt, 'dd MMM yyyy', 'UTC')}">01 Nov 2026</time>
+                    </td>
+                    <td>
+                        <div class="lead-row-actions">
+                            <a th:href="@{/sales/leads/{id}(id=${lead.id})}" th:aria-label="|View details for ${lead.name}|">View details</a>
+                            <form th:replace="~{lead/fragments :: stageForm(${lead}, ${stages}, 'dashboard', ${query}, ${selectedStage})}"></form>
+                        </div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/site :: footer}"></footer>
+<script th:src="@{/js/lead-stage.js}" defer></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/site :: head('Lead details', 'Review a solar lead and update its stage.', ~{::link})}">
+    <link rel="stylesheet" th:href="@{/css/lead.css}">
+</head>
+<body>
+<header th:replace="~{fragments/site :: header('')}"></header>
+
+<main id="main-content" class="container lead-page lead-page--narrow" tabindex="-1">
+    <div class="lead-heading">
+        <a class="lead-back" th:href="@{/sales/leads}">← Back to sales pipeline</a>
+        <h1 th:text="${lead.name}">Lead details</h1>
+    </div>
+
+    <p class="lead-notice lead-notice--success" th:if="${stageUpdated}" role="status">Lead stage updated.</p>
+    <p class="lead-notice lead-notice--error" th:if="${stageError}" th:text="${stageError}" role="alert"></p>
+
+    <section class="lead-panel lead-detail" aria-labelledby="lead-details-heading">
+        <div class="lead-detail__heading">
+            <h2 id="lead-details-heading">Lead details</h2>
+            <span th:replace="~{lead/fragments :: stagePill(${lead.stage})}"></span>
+        </div>
+        <dl class="lead-details">
+            <div>
+                <dt>Email address</dt>
+                <dd><a th:href="|mailto:${lead.email}|" th:text="${lead.email}">Email</a></dd>
+            </div>
+            <div>
+                <dt>Phone number</dt>
+                <dd th:text="${lead.phone}">Phone</dd>
+            </div>
+            <div>
+                <dt>City or location</dt>
+                <dd th:text="${lead.location ?: '—'}">—</dd>
+            </div>
+            <div>
+                <dt>Monthly electricity bill</dt>
+                <dd th:text="${lead.monthlyElectricityBill != null ? '₹' + lead.monthlyElectricityBill : '—'}">—</dd>
+            </div>
+            <div>
+                <dt>Rooftop area</dt>
+                <dd th:text="${lead.rooftopArea != null ? lead.rooftopArea + ' m²' : '—'}">—</dd>
+            </div>
+            <div th:if="${lead.estimateId != null}">
+                <dt>Estimate reference</dt>
+                <dd th:text="${lead.estimateId}">Estimate reference</dd>
+            </div>
+            <div>
+                <dt>Created (UTC)</dt>
+                <dd><time th:datetime="${lead.createdAt}" th:text="${#temporals.format(lead.createdAt, 'dd MMM yyyy HH:mm', 'UTC')}">01 Nov 2026 13:30</time></dd>
+            </div>
+            <div>
+                <dt>Last updated (UTC)</dt>
+                <dd><time th:datetime="${lead.updatedAt}" th:text="${#temporals.format(lead.updatedAt, 'dd MMM yyyy HH:mm', 'UTC')}">01 Nov 2026 13:30</time></dd>
+            </div>
+            <div class="lead-details__message">
+                <dt>Message or requirements</dt>
+                <dd th:text="${lead.message ?: '—'}">—</dd>
+            </div>
+        </dl>
+        <section class="lead-estimate" th:if="${lead.estimateSnapshot != null}" th:with="estimate=${lead.estimateSnapshot}"
+                 aria-labelledby="lead-estimate-heading">
+            <h3 id="lead-estimate-heading">Solar estimate at submission</h3>
+            <dl class="lead-details">
+                <div><dt>Roof area</dt><dd th:text="|${estimate.roofAreaSqM} m²|">—</dd></div>
+                <div><dt>Panel count</dt><dd th:text="${estimate.panelCount}">—</dd></div>
+                <div><dt>System size</dt><dd th:text="|${estimate.systemSizeKw} kW|">—</dd></div>
+                <div><dt>Annual energy</dt><dd th:text="|${estimate.annualGenerationKwh} kWh|">—</dd></div>
+                <div><dt>Installation cost</dt><dd th:text="|${estimate.currency} ${estimate.installationCost}|">—</dd></div>
+                <div><dt>Annual savings</dt><dd th:text="|${estimate.currency} ${estimate.annualSavings}|">—</dd></div>
+            </dl>
+        </section>
+        <section class="lead-detail__stage" aria-labelledby="lead-stage-heading">
+            <h3 id="lead-stage-heading">Update stage</h3>
+            <form th:replace="~{lead/fragments :: stageForm(${lead}, ${stages}, 'details', null, null)}"></form>
+        </section>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/site :: footer}"></footer>
+<script th:src="@{/js/lead-stage.js}" defer></script>
+</body>
+</html>

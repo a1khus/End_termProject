@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+<span th:fragment="stagePill(stage)" class="lead-stage"
+      th:classappend="|lead-stage--${#strings.toLowerCase(stage.name())}|" th:text="${stage.label}">New</span>
+
+<form th:fragment="stageForm(lead, stages, returnTo, query, filterStage)" class="lead-stage-form"
+      th:action="@{/sales/leads/{id}/stage(id=${lead.id})}" method="post" data-lead-stage-form>
+    <input type="hidden" name="returnTo" th:value="${returnTo}">
+    <input th:if="${query != null and !query.isEmpty()}" type="hidden" name="q" th:value="${query}">
+    <input th:if="${filterStage != null}" type="hidden" name="filterStage" th:value="${filterStage.name()}">
+    <select name="stage" th:aria-label="|Stage for ${lead.name}|" required>
+        <option th:each="stage : ${stages}" th:value="${stage.name()}" th:text="${stage.label}"
+                th:selected="${stage == lead.stage}">New</option>
+    </select>
+    <button class="button button--outline lead-button--small" type="submit">Save</button>
+</form>
+</body>
+</html>
