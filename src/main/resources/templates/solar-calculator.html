@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Solar Calculator – estimate your rooftop solar plan</title>
+    <meta name="description" content="Enter your rooftop area to get an indicative solar capacity, generation, cost and savings estimate.">
+    <link rel="stylesheet" th:href="@{/solar/css/solar-calculator.css}">
+</head>
+<body>
+<header class="hero">
+    <div class="wrap">
+        <h1>See what your roof can power</h1>
+        <p>Tell us how much rooftop space you have. You get an indicative solar plan: panels, capacity,
+            yearly generation, cost and payback.</p>
+    </div>
+</header>
+
+<main class="wrap layout">
+    <section class="card" aria-labelledby="form-title">
+        <h2 id="form-title">Your details</h2>
+        <form id="estimate-form" novalidate>
+            <div class="field">
+                <label for="customerName">Full name</label>
+                <input id="customerName" name="customerName" type="text" autocomplete="name" maxlength="100" required>
+                <p class="error" id="err-customerName" role="alert"></p>
+            </div>
+            <div class="row">
+                <div class="field">
+                    <label for="email">Email address</label>
+                    <input id="email" name="email" type="email" autocomplete="email" maxlength="150" required>
+                    <p class="error" id="err-email" role="alert"></p>
+                </div>
+                <div class="field">
+                    <label for="phone">Mobile number</label>
+                    <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="10-digit number" required>
+                    <p class="error" id="err-phone" role="alert"></p>
+                </div>
+            </div>
+            <div class="field">
+                <label for="city">City</label>
+                <input id="city" name="city" type="text" autocomplete="address-level2" maxlength="100" required>
+                <p class="error" id="err-city" role="alert"></p>
+            </div>
+            <div class="row">
+                <div class="field">
+                    <label for="rooftopAreaSqm">Available rooftop area (m²)</label>
+                    <input id="rooftopAreaSqm" name="rooftopAreaSqm" type="number" inputmode="decimal" min="5" step="any" required>
+                    <p class="error" id="err-rooftopAreaSqm" role="alert"></p>
+                </div>
+                <div class="field">
+                    <label for="monthlyBill">Monthly electricity bill (₹) <span class="optional">optional</span></label>
+                    <input id="monthlyBill" name="monthlyBill" type="number" inputmode="decimal" min="0" step="any">
+                    <p class="error" id="err-monthlyBill" role="alert"></p>
+                </div>
+            </div>
+
+            <p class="form-error" id="form-error" role="alert" hidden></p>
+
+            <button type="submit" id="submit-btn" class="btn">
+                <span class="btn-label">Calculate my solar plan</span>
+                <span class="spinner" aria-hidden="true"></span>
+            </button>
+        </form>
+    </section>
+
+    <section class="card results" id="results" aria-live="polite" aria-labelledby="results-title">
+        <h2 id="results-title">Your indicative plan</h2>
+
+        <div id="empty-state" class="empty">
+            <p>Fill in the form and choose <strong>Calculate my solar plan</strong>. Your results appear here.</p>
+        </div>
+
+        <div id="result-body" hidden>
+            <div class="capacity">
+                <div>
+                    <span class="capacity-value" id="r-capacity">–</span>
+                    <span class="capacity-unit">kW system</span>
+                </div>
+                <p><span id="r-panels">–</span> panels on <span id="r-usable">–</span> m² of usable roof</p>
+                <div class="roof" id="roof" aria-hidden="true"></div>
+                <p class="roof-note" id="roof-note" hidden></p>
+            </div>
+
+            <dl class="stats">
+                <div><dt>Daily generation</dt><dd id="r-daily">–</dd></div>
+                <div><dt>Monthly generation</dt><dd id="r-monthly">–</dd></div>
+                <div><dt>Annual generation</dt><dd id="r-annual">–</dd></div>
+                <div><dt>Installation cost</dt><dd id="r-cost">–</dd></div>
+                <div><dt>Annual savings</dt><dd id="r-savings">–</dd></div>
+                <div><dt>Payback period</dt><dd id="r-payback">–</dd></div>
+            </dl>
+            <p class="ref" id="r-ref"></p>
+        </div>
+
+        <p class="disclaimer">
+            Indicative estimate only. Figures use general assumptions (70% usable roof, 0.55 kW panels,
+            4.5 kWh per kW per day, ₹60,000 per kW, ₹7 per kWh). They are not a quotation and do not
+            guarantee installation cost, generation or savings. A site survey is needed for an accurate proposal.
+        </p>
+    </section>
+</main>
+
+<script th:src="@{/solar/js/solar-calculator.js}" defer></script>
+</body>
+</html>
